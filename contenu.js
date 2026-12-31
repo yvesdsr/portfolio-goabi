@@ -20,6 +20,15 @@ export const metiers = ["UI/UX designer", "Designer de marque", "Développeur we
 const fichier = "https://www.figma.com/proto/Z6oNX9VvIQaeij2dn5D0EV/ORANGE-FIBRE-OPTIQUE?node-id=";
 export const uiux = [
   {
+    nom: "Barra", type: "Projet personnel, application mobile", titre: "Trouver un travail ou recruter, dans la même appli.",
+    defi: "Après avoir postulé, un candidat ne sait pas toujours si sa candidature a été lue. En face, le recruteur doit trier les profils et trouver un créneau d’entretien.",
+    reponse: "Une application pour la Côte d’Ivoire avec deux espaces reliés : le candidat cherche, postule et suit chaque étape ; le recruteur publie, présélectionne et fixe l’entretien.",
+    ux: "Un choix de profil dès le départ, le salaire visible sur chaque offre, un suivi daté de la candidature et des créneaux libres ou pris repérables d’un coup d’œil.",
+    role: "Conception UI/UX, logo et prototype animé de 50 écrans sur Figma",
+    ecran: "telephone", images: ["img/barra-1.jpg", "img/barra-2.jpg", "img/barra-3.jpg"],
+    figma: fichier + "1776-1034", depart: "1776-1034", fond: "#ffdcc7", encre: "#1f1b4d", accent: "#b03c00", surAccent: "#ffffff",
+  },
+  {
     nom: "Vivrio", type: "Projet personnel, application mobile", titre: "Le marché frais, livré jusqu’à ton repère.",
     defi: "Au marché, on achète au tas et on se retrouve grâce à un repère. Une application de courses classique, elle, demande un poids exact et une adresse précise.",
     reponse: "Une application de fruits et légumes pour Abidjan qui garde ces habitudes : on choisit son petit tas, son tas ou son grand tas, puis on se fait livrer « face à la pharmacie ».",
