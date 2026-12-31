@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yves Désiré Goabi, portfolio</title>
+<meta name="claude:search" content="Portfolio web 3D de Yves Désiré Goabi, UI/UX designer et designer de marque à Abidjan. On fait défiler la page : un personnage 3D suit la souris, s'installe à son bureau, puis viennent les projets, le parcours, les outils en boules 3D et le contact. Fond noir, lumière violette et orange. Site personnel, CV interactif.">
+<meta name="description" content="UI/UX designer et designer de marque à Abidjan. Interfaces, identités visuelles, sites web et motion design.">
+<meta name="theme-color" content="#0c0812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6a2b'/%3E%3Cpath d='M22 12a7 7 0 1 0 1 5h-6' fill='none' stroke='%230c0812' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#projets">Aller aux projets</a>
+<header>
+  <a href="#accueil" class="marque">Yves Désiré Goabi</a>
+  <nav aria-label="Principal"><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#outils">Outils</a><a href="#contact" class="bouton">Me contacter</a></nav>
+</header>
+
+<div id="nom" aria-hidden="true">GOABI</div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main>
+<section id="accueil">
+  <h1><span>Yves Désiré Goabi,</span> <span id="role">UI/UX designer</span></h1>
+  <div class="intro"><p>Je conçois des interfaces claires et des marques qu’on reconnaît, depuis Abidjan.</p><a class="bouton plein" href="#projets">Voir mes projets</a></div>
+</section>
+
+<section id="apropos">
+  <div>
+    <h2>Je pars du terrain, je finis dans les détails</h2>
+    <p>Pour Orange Côte d’Ivoire, j’ai écouté la direction fibre avant de dessiner un écran. Pour NexRaiz, j’ai construit la marque dès le premier jour, puis je l’ai fait vivre.</p>
+    <p>Ma licence en informatique m’aide à dessiner ce qui peut vraiment être développé.</p>
+    <dl><div><dt>2e place nationale</dt><dd>Orange Summer Challenge 2026, avec l’équipe Cortex</dd></div><div><dt>4 chartes</dt><dd>graphiques complètes, de 31 à 39 pages</dd></div></dl>
+  </div>
+</section>
+
+<section id="metiers" aria-label="Ce que je fais">
+  <article><h2>UI/UX design</h2><p>Entretiens, parcours, maquettes et prototypes Figma. Mon point fort : rendre lisible une interface chargée, en faisant ressortir l’action urgente.</p></article>
+  <article><h2>Design de marque</h2><p>Logo, charte graphique, affiches, packaging et supports imprimés. Une identité pensée pour être utilisée par d’autres que moi.</p></article>
+  <article><h2>Développement web</h2><p>HTML, CSS, JavaScript et WordPress. Je passe de la maquette au site en ligne sans perdre le dessin en route.</p></article>
+  <article><h2>Motion design</h2><p>Films de présentation, animations d’interface et vidéos pour les réseaux sociaux.</p></article>
+</section>
+
+<section id="projets">
+  <h2>Projets UI/UX</h2>
+  <div id="uiux"></div>
+  <div class="tete" id="design"><h2>Design de marque</h2><a class="bouton" id="toutDesign" href="https://canva.link/ku6wauh9weqghly">Tout mon travail de design</a></div>
+  <div id="marque"></div>
+  <div id="affiches"></div>
+  <dialog id="grand" aria-label="Image en grand"><img alt=""><button class="bouton plein" type="button">Fermer</button></dialog>
+  <div class="duo">
+    <div><h2>Développement web</h2><div id="dev"></div></div>
+    <div><h2>Motion design</h2><div id="motion"></div></div>
+  </div>
+</section>
+
+<section id="parcours">
+  <h2>Parcours</h2>
+  <ol id="ligne"></ol>
+</section>
+
+<section id="certificats">
+  <h2>Certificats</h2>
+  <div id="listeCertifs"></div>
+</section>
+
+<section id="outils">
+  <div class="tete"><h2>Mes outils</h2><p>Pousse les boules avec la souris ou le doigt.</p></div>
+  <canvas id="boules" aria-hidden="true"></canvas>
+  <ul id="listeOutils"></ul>
+</section>
+
+<section id="contact">
+  <canvas id="touches" aria-hidden="true"></canvas>
+  <div class="bas">
+    <h2>Un projet, un poste, une question ?</h2>
+    <div>
+      <p>Je suis disponible en télétravail, en freelance, en CDD ou en CDI.</p>
+      <a class="mail" href="mailto:snowdenyves@gmail.com">snowdenyves@gmail.com</a>
+      <a class="mail tel" href="tel:+2250713621898">+225 07 13 62 18 98</a>
+      <div class="liens"><button id="copier" class="bouton plein" type="button">Copier l’adresse</button><a class="bouton" href="https://canva.link/ku6wauh9weqghly">Portfolio complet</a><a class="bouton" href="https://www.behance.net/yvesdesiregoabi">Behance</a><a class="bouton" href="https://www.tiktok.com/@redstudio.graphic">TikTok</a></div>
+    </div>
+  </div>
+  <footer><span>Yves Désiré Goabi, Abidjan, Côte d’Ivoire</span><a href="#accueil">Revenir en haut</a></footer>
+</section>
+</main>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="page.js"></script>
+<script type="module" src="scene.js"></script>
+<script type="module" src="jeux.js"></script>
+</body>
+</html>

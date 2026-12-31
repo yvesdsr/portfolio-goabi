@@ -1,0 +1,109 @@
+// ─────────────────────────────────────────────────────────────
+//  TOUT LE CONTENU MODIFIABLE DU SITE EST ICI.
+//  Pour ajouter un projet : copie un bloc { … }, change les textes,
+//  dépose l'image dans le dossier img/ (1200 px de large suffisent).
+// ─────────────────────────────────────────────────────────────
+
+const canva = "https://www.canva.com/design/DAHfBQANzn4/WbnPjapmaNNs0qLsbsn5nA/view#";
+
+// Mots qui défilent à l'accueil, par ordre de priorité
+export const metiers = ["UI/UX designer", "Designer de marque", "Développeur web", "Motion designer"];
+
+// 1. UI/UX : chaque projet s'affiche dans un appareil.
+//    ecran : "telephone" ou "ordinateur". images : les captures, dans l'ordre du parcours.
+//    figma : le lien de partage du prototype. depart : l'écran sur lequel il s'ouvre.
+const fichier = "https://www.figma.com/proto/Z6oNX9VvIQaeij2dn5D0EV/ORANGE-FIBRE-OPTIQUE?node-id=";
+export const uiux = [
+  {
+    nom: "Cinérama", type: "Projet personnel, application mobile", titre: "Du choix du film au billet, simplement.",
+    defi: "Permettre de choisir sa séance et ses places sans confusion sur les horaires, les disponibilités ou le prix.",
+    reponse: "Un parcours mobile guidé qui réunit la sélection du film, le choix des sièges et l’accès au billet numérique.",
+    ux: "Des séances lisibles, un plan de salle explicite et les informations essentielles regroupées. Une identité immersive, inspirée du cinéma.",
+    role: "Conception UI/UX et prototypage interactif sur Figma",
+    ecran: "telephone", images: ["img/cinerama-1.jpg", "img/cinerama-2.jpg", "img/cinerama-3.jpg"],
+    figma: fichier + "443-3717", depart: "1654-2403", fond: "#3a0d4d", encre: "#ffffff", accent: "#ff4fa8",
+  },
+  {
+    nom: "GoaFood", type: "Projet personnel, application mobile", titre: "Du choix du plat à la livraison, simplement.",
+    defi: "Faciliter la commande d’un repas en rendant les choix, les options et le prix final faciles à comprendre.",
+    reponse: "Une application qui rassemble la découverte des plats, leur personnalisation, la commande et le suivi de livraison dans un parcours fluide.",
+    ux: "Des catégories lisibles, des frais détaillés avant validation et un suivi pour savoir où en est sa commande. Une identité fraîche et chaleureuse.",
+    role: "Conception UI/UX et prototypage interactif sur Figma",
+    ecran: "telephone", images: ["img/goafood-1.jpg", "img/goafood-2.jpg", "img/goafood-3.jpg"],
+    figma: fichier + "1631-120", depart: "1631-120", fond: "#1f5a43", encre: "#fff9e3", accent: "#ffb09a",
+  },
+  {
+    nom: "Cortex", type: "Orange Summer Challenge 2026, interface web de supervision", titre: "Une vision claire du parcours fibre.",
+    defi: "Suivre les installations et dépannages, identifier les blocages et disposer de preuves fiables pour valider les interventions.",
+    reponse: "Un tableau de bord centralisant les demandes clients, l’avancement des missions et les justificatifs d’exécution.",
+    ux: "Rendre les priorités visibles, clarifier les statuts et rapprocher les informations du terrain, pour fiabiliser la validation avant facturation.",
+    role: "Conception UI/UX et prototypage Figma, au sein de l’équipe projet",
+    ecran: "ordinateur", images: ["img/cortex-1.jpg"],
+    figma: fichier + "52-149", depart: "1424-207", fond: "#ff7900", encre: "#1a0b00", accent: "#1a0b00",
+  },
+];
+
+// Bouton « tout mon travail de design »
+export const canvaDesign = "https://canva.link/ku6wauh9weqghly";
+
+// 2. Design : une étude de marque, puis des affiches
+export const marque = {
+  nom: "NexRaiz", titre: "Une marque créée dès le premier jour",
+  texte: "Entreprise d’Abidjan spécialisée dans le capital humain. J’ai dessiné le logo, écrit la charte de 35 pages et décliné l’identité sur les documents institutionnels, commerciaux et administratifs, avant de piloter la communication.",
+  images: [
+    { src: "img/nexraiz-slogan.jpg", alt: "Visuel de marque : Raiz People, Raiz Teams" },
+    { src: "img/nexraiz-logo.jpg", alt: "Logo NexRaiz" },
+    { src: "img/nexraiz-couleur.jpg", alt: "Charte NexRaiz : couleur principale" },
+    { src: "img/nexraiz-typo.jpg", alt: "Charte NexRaiz : typographie Poppins" },
+    { src: "img/nexraiz-bureau.jpg", alt: "Logo NexRaiz en situation dans un bureau" },
+  ],
+};
+export const affiches = [
+  { nom: "Splash Friday", type: "Affiche de soirée", image: "img/affiche-splash.jpg" },
+  { nom: "Match Day", type: "Affiche de sport, projet personnel", image: "img/affiche-match.jpg" },
+  { nom: "C’est le week-end", type: "Visuel pour les réseaux", image: "img/affiche-weekend.jpg" },
+  { nom: "Popular", type: "Affiche musicale, projet personnel", image: "img/affiche-popular.jpg" },
+  { nom: "Friday Vibes", type: "Affiche de soirée", image: "img/affiche-friday.jpg" },
+  { nom: "Rama Tabitha Nails", type: "Affiche d’onglerie", image: "img/affiche-rama.jpg" },
+  { nom: "Lungu Boy", type: "Affiche musicale, projet personnel", image: "img/affiche-lungu.jpg" },
+];
+
+// 3. Développement web : ajoute tes projets ici, un bloc { nom, type, image, lien } par projet.
+//    Tant que la liste est vide, la place reste réservée sur le site.
+export const dev = [];
+
+// 4. Motion design : « video » pour un fichier .mp4 (dossier media/)
+export const motion = [
+  { nom: "Cortex, le final", type: "Extrait du film présenté en finale", video: "media/cortex-final.mp4" },
+];
+
+export const parcours = [
+  { date: "Juil. à nov. 2026", poste: "Stagiaire UI/UX et identité visuelle", lieu: "Orange Côte d’Ivoire", texte: "Trois interfaces pour le suivi de la fibre, la charte Cortex de 32 pages, le pitch deck et le film de la finale." },
+  { date: "Févr. à nov. 2026", poste: "Infographiste, puis chargé de communication", lieu: "NexRaiz, Abidjan", texte: "La marque créée de zéro, la stratégie de communication, puis l’encadrement de deux stagiaires." },
+  { date: "Sept. 2025 à févr. 2026", poste: "IA Product Creator, mention Très bien", lieu: "Simplon Côte d’Ivoire", texte: "Branding, storytelling, vidéo et rédaction avec l’IA." },
+  { date: "Janv. à sept. 2025", poste: "Chargé de communication digitale", lieu: "GCAC COOP-CA", texte: "L’identité digitale et le site internet de la coopérative, et le suivi de plus de 600 producteurs sur le terrain." },
+  { date: "2019 à 2022", poste: "Licence en informatique", lieu: "Université Nangui-Abrogoua", texte: "Développement web, algorithmique et systèmes : la base technique de mon travail de designer." },
+];
+
+// Certificats. Avec « lien », la carte ouvre la page de vérification ; sinon l'image s'agrandit.
+export const certificats = [
+  { nom: "Google Project Management", par: "Google, juillet 2025, 7 cours", image: "img/certif-projet.jpg", lien: "https://coursera.org/verify/professional-cert/KECK7X0F62HC" },
+  { nom: "Principes fondamentaux du marketing digital", par: "Google, février 2026", image: "img/certif-marketing.jpg", lien: "https://skillshop.exceedlms.com/student/award/ZyKu9xHXConFxQgBWRZ3aKPw" },
+  { nom: "Google AI Essentials", par: "Google, juin 2025", image: "img/certif-ia.jpg", lien: "https://coursera.org/verify/3EA35JFFMCI1" },
+  { nom: "Google Prompting Essentials", par: "Google, juin 2025", image: "img/certif-prompt.jpg", lien: "https://coursera.org/verify/4DTONNWXQORO" },
+  { nom: "Claude 101", par: "Anthropic", image: "img/certif-claude.jpg" },
+  { nom: "Introduction to Claude Cowork", par: "Anthropic", image: "img/certif-cowork.jpg" },
+];
+
+// Boules 3D. « logo » vient de logos.js ; sans logo, le nom est écrit.
+export const outils = [
+  { nom: "Figma", logo: "figma", fond: "#ffffff", encre: "#a259ff" },
+  { nom: "Canva", logo: "canva", fond: "#00b8c4", encre: "#ffffff" },
+  { nom: "Photoshop", logo: "adobephotoshop", fond: "#001e36", encre: "#31a8ff" },
+  { nom: "Illustrator", logo: "adobeillustrator", fond: "#330000", encre: "#ff9a00" },
+  { nom: "CapCut", fond: "#ffffff", encre: "#0c0812" },
+  { nom: "WordPress", logo: "wordpress", fond: "#ffffff", encre: "#21759b" },
+  { nom: "HTML", logo: "html5", fond: "#ff6a2b", encre: "#ffffff" },
+  { nom: "CSS", logo: "css3", fond: "#b9a2ff", encre: "#1b0f3a" },
+  { nom: "JavaScript", logo: "javascript", fond: "#f7df1e", encre: "#15130a" },
+];
