@@ -31,7 +31,7 @@ function code() {
 }
 const film = Object.assign(document.createElement("video"), { src: "media/cortex-final.mp4", muted: true, loop: true, playsInline: true, preload: "metadata" });
 const filmT = new THREE.VideoTexture(film); filmT.colorSpace = THREE.SRGBColorSpace;
-const vues = [image("img/cortex-vue.jpg"), image("img/nexraiz-slogan.jpg"), code(), filmT];
+const vues = [image("cortex-nouveau-1.jpg"), image("img/nexraiz-slogan.jpg"), code(), filmT];
 
 const P = await personnage(), B = bureau();
 const decor = new THREE.Group(); decor.add(B.groupe, P.chaise); scene.add(P.groupe, P.corps, decor);

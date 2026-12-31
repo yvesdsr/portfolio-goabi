@@ -3,19 +3,19 @@ const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelect
 const calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const e = (t = "") => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt()};`);
 
-const embed = (p) => {
+const embed = (p, depart = p.depart, tel = p.ecran === "telephone") => {
   const cle = p.figma.match(/proto\/([^/]+)\/([^?]+)/);
-  return `https://embed.figma.com/proto/${cle[1]}/${cle[2]}?node-id=${p.depart}&starting-point-node-id=${p.depart.replace("-", "%3A")}&embed-host=portfolio&hide-ui=1&device-frame=0&scaling=${p.ecran === "telephone" ? "scale-down-width" : "scale-down"}&content-scaling=fixed`;
+  return `https://embed.figma.com/proto/${cle[1]}/${cle[2]}?node-id=${depart}&starting-point-node-id=${depart.replace("-", "%3A")}&embed-host=portfolio&hide-ui=1&device-frame=0&scaling=${tel ? "scale-down-width" : "scale-down"}&content-scaling=fixed`;
 };
 // Orange en orange, NexRaiz en bleu, dans le parcours
 const marques = (t) => e(t).replace(/Orange/g, '<b class="orange">Orange</b>').replace(/NexRaiz/g, '<b class="nexraiz">NexRaiz</b>');
 $("#uiux").innerHTML = uiux.map((p, n) => `
-<article class="carte" style="background:${e(p.fond)};color:${e(p.encre)};--a:${e(p.accent)}${p.surAccent ? `;--fa:${e(p.surAccent)}` : ""}">
+<article class="carte"${p.id ? ` id="${e(p.id)}"` : ""} style="background:${e(p.fond)};color:${e(p.encre)};--a:${e(p.accent)}${p.surAccent ? `;--fa:${e(p.surAccent)}` : ""}">
   <div class="texte"><small>${e(p.type)}</small><h3>${e(p.nom)}</h3><strong>${e(p.titre)}</strong>
     <dl><dt>Le défi</dt><dd>${e(p.defi)}</dd><dt>Ma réponse</dt><dd>${e(p.reponse)}</dd><dt>L’apport UX</dt><dd>${e(p.ux)}</dd><dt>Mon rôle</dt><dd>${e(p.role)}</dd></dl>${p.note ? `<p class="note">${e(p.note)}</p>` : ""}${p.credits ? `<details class="credits"><summary>Crédits photos</summary><p>Photos Flickr, recadrées et détourées, sous licence <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> : ${p.credits.map(([a, ...u]) => u.map((x, i) => `<a href="${e(x)}">${e(a)}${u.length > 1 ? ` (${i + 1})` : ""}</a>`).join(", ")).join(", ")}.</p></details>` : ""}
-    <div class="liens"><button class="bouton lancer" type="button" data-n="${n}">Essayer ${p.ecran === "telephone" ? "sur le téléphone" : "à l’écran"}</button><a class="bouton" href="${e(p.figma)}">Ouvrir dans Figma</a></div>
+    <div class="liens"><button class="bouton lancer" type="button" data-n="${n}">Essayer ${p.ecran === "telephone" ? "sur le téléphone" : "à l’écran"}</button>${p.departTelephone ? `<button class="bouton surTel" type="button" data-n="${n}">Essayer sur le téléphone</button>` : ""}<a class="bouton" href="${e(p.figma)}">Ouvrir dans Figma</a>${p.site ? `<a class="bouton" href="${e(p.site)}">Voir le site</a>` : ""}</div>
   </div>
-  <div class="appareils ${e(p.ecran)}" data-n="${n}">${p.images.map((s, i) => `<button type="button" class="appareil" data-p="${i}" aria-label="${e(p.nom)}, écran ${i + 1} sur ${p.images.length}"><span class="verre"><img src="${e(s)}" alt="" loading="lazy"></span></button>`).join("")}${p.ecrans ? `<div class="onglets">${p.ecrans.map((s, i) => `<button type="button" data-i="${i}">${e(s)}</button>`).join("")}</div>` : ""}</div>
+  <div class="appareils ${e(p.ecran)}${p.seize10 ? " seize10" : ""}" data-n="${n}">${p.images.map((s, i) => `<button type="button" class="appareil" data-p="${i}" aria-label="${e(p.nom)}, écran ${i + 1} sur ${p.images.length}"><span class="verre"><img src="${e(s)}" alt="" loading="lazy"></span></button>`).join("")}${p.ecrans ? `<div class="onglets">${p.ecrans.map((s, i) => `<button type="button" data-i="${i}">${e(s)}</button>`).join("")}</div>` : ""}</div>
 </article>`).join("");
 
 // Téléphones : un appui fait passer à l'écran suivant ; « Essayer » charge le vrai prototype Figma
@@ -24,20 +24,26 @@ $$(".appareils").forEach((bloc) => {
   const place = () => a.forEach((x, k) => { const d = (k - i + N) % N; x.dataset.p = d === 0 ? 0 : d === 1 ? 1 : -1; onglets[k]?.setAttribute("aria-pressed", d === 0); });
   place(); a.forEach((x, k) => x.addEventListener("click", () => { i = k === i ? (i + 1) % N : k; place(); }));
   onglets.forEach((x, k) => x.addEventListener("click", () => { i = k; place(); }));
-  const p = uiux[bloc.dataset.n], bouton = $(`.lancer[data-n="${bloc.dataset.n}"]`), mot = bouton.textContent;
-  const arrete = () => { bloc.classList.remove("actif"); bloc.querySelector("iframe")?.parentElement.remove(); bouton.textContent = mot; };
-  bouton.addEventListener("click", () => {
-    if (bloc.classList.contains("actif")) return arrete();
+  const p = uiux[bloc.dataset.n], bouton = $(`.lancer[data-n="${bloc.dataset.n}"]`), mot = bouton.textContent, tel = $(`.surTel[data-n="${bloc.dataset.n}"]`), motTel = tel?.textContent;
+  const arrete = () => { bloc.classList.remove("actif"); bloc.querySelector("iframe")?.parentElement.remove(); bouton.textContent = mot; if (tel) { tel.textContent = motTel; bloc.classList.replace("telephone", p.ecran); } };
+  const lance = (b, depart, enTel) => {
+    const dejaCeluiCi = b.textContent === "Fermer le prototype";
+    if (bloc.classList.contains("actif")) arrete();
+    if (dejaCeluiCi) return;
+    if (enTel) bloc.classList.replace(p.ecran, "telephone");
     const d = document.createElement("div"); d.className = "appareil"; d.dataset.p = 0;
-    d.innerHTML = `<span class="verre"><em>Chargement du prototype</em><iframe title="Prototype ${e(p.nom)}" src="${e(embed(p))}" allowfullscreen></iframe></span>`;
-    bloc.append(d); bloc.classList.add("actif"); bouton.textContent = "Fermer le prototype";
+    d.innerHTML = `<span class="verre"><em>Chargement du prototype</em><iframe title="Prototype ${e(p.nom)}" src="${e(embed(p, depart, enTel))}" allowfullscreen></iframe></span>`;
+    bloc.append(d); bloc.classList.add("actif"); b.textContent = "Fermer le prototype";
     bloc.scrollIntoView({ block: "center", behavior: calme ? "auto" : "smooth" });
-  });
+  };
+  bouton.addEventListener("click", () => lance(bouton, p.depart, p.ecran === "telephone"));
+  tel?.addEventListener("click", () => lance(tel, p.departTelephone, true));
   // Là où les pages intégrées sont interdites (aperçu Claude), on revient aux captures
-  document.addEventListener("securitypolicyviolation", (v) => { if (/frame|child|default/.test(v.effectiveDirective) && bloc.classList.contains("actif")) { arrete(); bouton.textContent = "Actif une fois le site en ligne"; bouton.disabled = true; } });
+  document.addEventListener("securitypolicyviolation", (v) => { if (/frame|child|default/.test(v.effectiveDirective) && bloc.classList.contains("actif")) { arrete(); bouton.textContent = "Actif une fois le site en ligne"; bouton.disabled = true; if (tel) tel.disabled = true; } });
 });
 
 const piece = (p) => {
+  if (p.texte) return `<article class="piece projet"${p.id ? ` id="${e(p.id)}"` : ""}><a href="${e(p.lien)}"><img src="${e(p.image)}" alt="Page d’accueil du site ${e(p.nom)}" loading="lazy"></a><div><b>${e(p.nom)}</b><span>${e(p.type)}</span><p>${e(p.texte)}</p><p class="technos">${e(p.technos)}</p><a class="bouton plein" href="${e(p.lien)}">Ouvrir le site</a>${p.maquette ? `<a class="bouton" href="${e(p.maquette)}">Voir la maquette</a>` : ""}</div></article>`;
   const b = p.lien ? "a" : "div";
   const media = p.video
     ? `<video src="${e(p.video)}" muted loop playsinline ${calme ? "controls" : ""} aria-label="${e(p.nom)}"></video>`

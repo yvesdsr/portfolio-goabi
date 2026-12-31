@@ -49,15 +49,26 @@ export const uiux = [
     figma: fichier + "1811-1711", depart: "1811-1711", fond: "#3a0d4d", encre: "#ffffff", accent: "#ff4fa8",
   },
   {
+    id: "maquette-ebrielle", nom: "Ébrielle", type: "Projet personnel, maquette de site web", titre: "Une boutique de perruques mise en scène comme un défilé.",
+    defi: "Une perruque s’achète pour son volume et sa longueur. Une photo de face sur fond blanc ne montre ni l’un ni l’autre.",
+    reponse: "Une boutique où l’on tourne autour de chaque modèle. Longueur, densité, tour de tête et dentelle se choisissent sur la même page, avec le prix.",
+    ux: "Une silhouette qui montre où tombe la longueur, des tissages à comparer sur une tringle et des erreurs prévues à chaque étape de la commande.",
+    role: "Conception UI/UX et prototype de 69 écrans sur Figma, pour ordinateur et téléphone",
+    ecran: "ordinateur", seize10: true, images: ["ebrielle-1.jpg", "ebrielle-2.jpg", "ebrielle-3.jpg", "ebrielle-4.jpg"],
+    ecrans: ["Défilé", "Fiche", "Pack", "Téléphone"],
+    figma: fichier + "1862-6162", depart: "1862-6162", departTelephone: "1862-7382", site: "#site-ebrielle",
+    fond: "#4a0d18", encre: "#fbeedd", accent: "#e6b566",
+  },
+  {
     nom: "Cortex", type: "Orange Summer Challenge 2026, interface web de supervision", titre: "Une vision claire du parcours fibre.",
     defi: "Suivre les installations et dépannages, identifier les blocages et disposer de preuves fiables pour valider les interventions.",
     reponse: "Un tableau de bord centralisant les demandes clients, l’avancement des missions et les justificatifs d’exécution.",
     ux: "Rendre les priorités visibles, clarifier les statuts et rapprocher les informations du terrain, pour fiabiliser la validation avant facturation.",
-    role: "Conception UI/UX et prototypage Figma, au sein de l’équipe projet",
+    role: "Conception UI/UX et prototypage Figma, au sein de l’équipe projet. La version montrée ici est une refonte visuelle personnelle, faite après le projet.",
     note: "Pour des raisons de confidentialité, seul le dashboard Orange est montré ici.",
-    ecran: "ordinateur", images: ["img/cortex-vue.jpg", "img/cortex-stocks.jpg", "img/cortex-previsions.jpg", "img/cortex-1.jpg"],
-    ecrans: ["Vue d’ensemble", "Stocks", "Prévisions", "Connexion"],
-    figma: fichier + "52-149", depart: "1424-207", fond: "#ff7900", encre: "#1a0b00", accent: "#1a0b00",
+    ecran: "ordinateur", seize10: true, images: ["cortex-nouveau-1.jpg", "cortex-nouveau-2.jpg", "cortex-nouveau-3.jpg", "cortex-nouveau-4.jpg"],
+    ecrans: ["Vue d’ensemble", "Stocks", "Prévisions", "Carte"],
+    figma: fichier + "1862-835", depart: "1862-835", fond: "#ff7900", encre: "#1a0b00", accent: "#1a0b00",
   },
 ];
 
@@ -99,7 +110,13 @@ export const affiches = [
 
 // 3. Développement web : ajoute tes projets ici, un bloc { nom, type, image, lien } par projet.
 //    Tant que la liste est vide, la place reste réservée sur le site.
-export const dev = [];
+//    Avec « texte », la fiche est complète : texte, technos et boutons vers le site et sa maquette.
+export const dev = [
+  { id: "site-ebrielle", nom: "Ébrielle", type: "Boutique en ligne, marque fictive", image: "ebrielle-site.jpg",
+    texte: "Sept perruques en 3D défilent devant un rideau de velours. On les fait tourner, on compose un pack de tissages et on va jusqu’à une commande de démonstration, sans vrai paiement.",
+    technos: "HTML, CSS, JavaScript, Three.js, Blender",
+    lien: "https://ebrielle-sg5d.vercel.app/", maquette: "#maquette-ebrielle" },
+];
 
 // 4. Motion design : « video » pour un fichier .mp4 (dossier media/)
 export const motion = [
