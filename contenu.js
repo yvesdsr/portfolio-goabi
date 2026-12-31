@@ -44,9 +44,9 @@ export const uiux = [
     defi: "Permettre de choisir sa séance et ses places sans confusion sur les horaires, les disponibilités ou le prix.",
     reponse: "Un parcours mobile guidé qui réunit la sélection du film, le choix des sièges et l’accès au billet numérique.",
     ux: "Des séances lisibles, un plan de salle explicite et les informations essentielles regroupées. Une identité immersive, inspirée du cinéma.",
-    role: "Conception UI/UX et prototypage interactif sur Figma",
+    role: "Conception UI/UX et prototype animé de 57 écrans sur Figma",
     ecran: "telephone", images: ["img/cinerama-1.jpg", "img/cinerama-2.jpg", "img/cinerama-3.jpg"],
-    figma: fichier + "1715-74", depart: "1715-74", fond: "#3a0d4d", encre: "#ffffff", accent: "#ff4fa8",
+    figma: fichier + "1811-1711", depart: "1811-1711", fond: "#3a0d4d", encre: "#ffffff", accent: "#ff4fa8",
   },
   {
     nom: "Cortex", type: "Orange Summer Challenge 2026, interface web de supervision", titre: "Une vision claire du parcours fibre.",
