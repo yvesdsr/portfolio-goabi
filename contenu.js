@@ -26,16 +26,7 @@ export const uiux = [
     ux: "Des séances lisibles, un plan de salle explicite et les informations essentielles regroupées. Une identité immersive, inspirée du cinéma.",
     role: "Conception UI/UX et prototypage interactif sur Figma",
     ecran: "telephone", images: ["img/cinerama-1.jpg", "img/cinerama-2.jpg", "img/cinerama-3.jpg"],
-    figma: fichier + "443-3717", depart: "1654-2403", fond: "#3a0d4d", encre: "#ffffff", accent: "#ff4fa8",
-  },
-  {
-    nom: "GoaFood", type: "Projet personnel, application mobile", titre: "Du choix du plat à la livraison, simplement.",
-    defi: "Faciliter la commande d’un repas en rendant les choix, les options et le prix final faciles à comprendre.",
-    reponse: "Une application qui rassemble la découverte des plats, leur personnalisation, la commande et le suivi de livraison dans un parcours fluide.",
-    ux: "Des catégories lisibles, des frais détaillés avant validation et un suivi pour savoir où en est sa commande. Une identité fraîche et chaleureuse.",
-    role: "Conception UI/UX et prototypage interactif sur Figma",
-    ecran: "telephone", images: ["img/goafood-1.jpg", "img/goafood-2.jpg", "img/goafood-3.jpg"],
-    figma: fichier + "1631-120", depart: "1631-120", fond: "#1f5a43", encre: "#fff9e3", accent: "#ffb09a",
+    figma: fichier + "1715-74", depart: "1715-74", fond: "#3a0d4d", encre: "#ffffff", accent: "#ff4fa8",
   },
   {
     nom: "Cortex", type: "Orange Summer Challenge 2026, interface web de supervision", titre: "Une vision claire du parcours fibre.",
