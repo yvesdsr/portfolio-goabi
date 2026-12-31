@@ -1,4 +1,4 @@
-import { canvaDesign, metiers, uiux, marque, affiches, dev, motion, parcours, certificats, outils } from "./contenu.js";
+import { cv, canvaDesign, metiers, uiux, marque, chartes, affiches, dev, motion, parcours, certificats, outils } from "./contenu.js";
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const e = (t = "") => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt()};`);
@@ -7,20 +7,23 @@ const embed = (p) => {
   const cle = p.figma.match(/proto\/([^/]+)\/([^?]+)/);
   return `https://embed.figma.com/proto/${cle[1]}/${cle[2]}?node-id=${p.depart}&starting-point-node-id=${p.depart.replace("-", "%3A")}&embed-host=portfolio&hide-ui=1&device-frame=0&scaling=${p.ecran === "telephone" ? "scale-down-width" : "scale-down"}&content-scaling=fixed`;
 };
+// Orange en orange, NexRaiz en bleu, dans le parcours
+const marques = (t) => e(t).replace(/Orange/g, '<b class="orange">Orange</b>').replace(/NexRaiz/g, '<b class="nexraiz">NexRaiz</b>');
 $("#uiux").innerHTML = uiux.map((p, n) => `
 <article class="carte" style="background:${e(p.fond)};color:${e(p.encre)};--a:${e(p.accent)}">
   <div class="texte"><small>${e(p.type)}</small><h3>${e(p.nom)}</h3><strong>${e(p.titre)}</strong>
-    <dl><dt>Le défi</dt><dd>${e(p.defi)}</dd><dt>Ma réponse</dt><dd>${e(p.reponse)}</dd><dt>L’apport UX</dt><dd>${e(p.ux)}</dd><dt>Mon rôle</dt><dd>${e(p.role)}</dd></dl>
+    <dl><dt>Le défi</dt><dd>${e(p.defi)}</dd><dt>Ma réponse</dt><dd>${e(p.reponse)}</dd><dt>L’apport UX</dt><dd>${e(p.ux)}</dd><dt>Mon rôle</dt><dd>${e(p.role)}</dd></dl>${p.note ? `<p class="note">${e(p.note)}</p>` : ""}
     <div class="liens"><button class="bouton lancer" type="button" data-n="${n}">Essayer ${p.ecran === "telephone" ? "sur le téléphone" : "à l’écran"}</button><a class="bouton" href="${e(p.figma)}">Ouvrir dans Figma</a></div>
   </div>
-  <div class="appareils ${e(p.ecran)}" data-n="${n}">${p.images.map((s, i) => `<button type="button" class="appareil" data-p="${i}" aria-label="${e(p.nom)}, écran ${i + 1} sur ${p.images.length}"><span class="verre"><img src="${e(s)}" alt="" loading="lazy"></span></button>`).join("")}</div>
+  <div class="appareils ${e(p.ecran)}" data-n="${n}">${p.images.map((s, i) => `<button type="button" class="appareil" data-p="${i}" aria-label="${e(p.nom)}, écran ${i + 1} sur ${p.images.length}"><span class="verre"><img src="${e(s)}" alt="" loading="lazy"></span></button>`).join("")}${p.ecrans ? `<div class="onglets">${p.ecrans.map((s, i) => `<button type="button" data-i="${i}">${e(s)}</button>`).join("")}</div>` : ""}</div>
 </article>`).join("");
 
 // Téléphones : un appui fait passer à l'écran suivant ; « Essayer » charge le vrai prototype Figma
 $$(".appareils").forEach((bloc) => {
-  const a = [...bloc.children], N = a.length; let i = 0;
-  const place = () => a.forEach((x, k) => { const d = (k - i + N) % N; x.dataset.p = d === 0 ? 0 : d === 1 ? 1 : -1; });
+  const a = [...bloc.querySelectorAll(".appareil")], onglets = [...bloc.querySelectorAll(".onglets button")], N = a.length; let i = 0;
+  const place = () => a.forEach((x, k) => { const d = (k - i + N) % N; x.dataset.p = d === 0 ? 0 : d === 1 ? 1 : -1; onglets[k]?.setAttribute("aria-pressed", d === 0); });
   place(); a.forEach((x, k) => x.addEventListener("click", () => { i = k === i ? (i + 1) % N : k; place(); }));
+  onglets.forEach((x, k) => x.addEventListener("click", () => { i = k; place(); }));
   const p = uiux[bloc.dataset.n], bouton = $(`.lancer[data-n="${bloc.dataset.n}"]`), mot = bouton.textContent;
   const arrete = () => { bloc.classList.remove("actif"); bloc.querySelector("iframe")?.parentElement.remove(); bouton.textContent = mot; };
   bouton.addEventListener("click", () => {
@@ -41,20 +44,40 @@ const piece = (p) => {
     : `<img src="${e(p.image)}" alt="Réalisations pour ${e(p.nom)}" loading="lazy">`;
   return `<${b} class="piece${p.large ? " large" : ""}"${p.lien ? ` href="${e(p.lien)}"` : ""}>${media}<div><b>${e(p.nom)}</b><span>${e(p.type)}</span></div></${b}>`;
 };
-$("#marque").innerHTML = `<div class="mot"><h3>${e(marque.nom)}</h3><strong>${e(marque.titre)}</strong><p>${e(marque.texte)}</p></div>` + marque.images.map((i) => `<img src="${e(i.src)}" alt="${e(i.alt)}" loading="lazy">`).join("");
+$("#marque").innerHTML = `<div class="mot"><h3>${e(marque.nom)}</h3><strong>${e(marque.titre)}</strong><p>${e(marque.texte)}</p><button type="button" class="bouton ouvrir" data-livre="${chartes.findIndex((c) => c.principal)}">Feuilleter la charte</button></div>` + marque.images.map((i) => `<img src="${e(i.src)}" alt="${e(i.alt)}" loading="lazy">`).join("");
+$("#chartes").innerHTML = chartes.map((c, n) => c.principal ? "" : `<button type="button" class="piece affiche ouvrir" data-livre="${n}"><img src="img/branding/${e(c.dossier)}-1.webp" alt="${e(c.nom)}, ${e(c.pages[0])}" loading="lazy"><div><b>${e(c.nom)}</b><span>${e(c.type)}</span></div></button>`).join("");
 $("#affiches").innerHTML = affiches.map((p) => `<button type="button" class="piece affiche"><img src="${e(p.image)}" alt="Affiche ${e(p.nom)}" loading="lazy"><div><b>${e(p.nom)}</b><span>${e(p.type)}</span></div></button>`).join("");
 $("#listeCertifs").innerHTML = certificats.map((c) => { const b = c.lien ? "a" : "button"; return `<${b} class="piece certif${c.lien ? "" : " agrandir"}" ${c.lien ? `href="${e(c.lien)}"` : 'type="button"'}><img src="${e(c.image)}" alt="Certificat ${e(c.nom)}" loading="lazy"><div><b>${e(c.nom)}</b><span>${e(c.par)}</span><u>${c.lien ? "Vérifier" : "Agrandir"}</u></div></${b}>`; }).join("");
 const grand = $("#grand");
-$$(".affiche,.agrandir").forEach((b) => b.addEventListener("click", () => { const i = b.querySelector("img"); grand.querySelector("img").src = i.src; grand.querySelector("img").alt = i.alt; grand.showModal(); }));
+$$("#affiches .affiche,.agrandir").forEach((b) => b.addEventListener("click", () => { const i = b.querySelector("img"); grand.querySelector("img").src = i.src; grand.querySelector("img").alt = i.alt; grand.showModal(); }));
 grand.addEventListener("click", () => grand.close());
 $("#toutDesign").href = canvaDesign;
+if (cv) $$(".cv").forEach((b) => { b.href = cv; b.hidden = false; });
 $("#dev").innerHTML = dev.length ? dev.map(piece).join("") : `
 <div class="place"><pre>&lt;<em>projet</em> type="site web"&gt;
   en cours de préparation
 &lt;/<em>projet</em>&gt;</pre><p>Mes projets web arrivent ici : sites en HTML, CSS, JavaScript et WordPress.</p></div>`;
 $("#motion").innerHTML = motion.length ? motion.map(piece).join("") : `<div class="place"><p>Mes films arrivent ici.</p></div>`;
-$("#ligne").innerHTML = parcours.map((p) => `<li><time>${e(p.date)}</time><div><h3>${e(p.poste)}</h3><em>${e(p.lieu)}</em><p>${e(p.texte)}</p></div></li>`).join("");
+$("#ligne").innerHTML = parcours.map((p) => `<li><time>${e(p.date)}</time><div><h3>${e(p.poste)}</h3><em>${marques(p.lieu)}</em><p>${marques(p.texte)}</p></div></li>`).join("");
 $("#listeOutils").innerHTML = outils.map((o) => `<li>${e(o.nom)}</li>`).join("");
+
+// Visionneuse des chartes : les images ne se chargent qu'à l'ouverture
+{
+  const livre = $("#livre"), bande = $("#livrePages"); let c, i = 0;
+  const titre = () => { $("#livreTitre").textContent = `${c.pages[i]}, ${i + 1} sur ${c.pages.length}`; $("#livreAvant").disabled = !i; $("#livreApres").disabled = i === c.pages.length - 1; };
+  const charge = () => [...bande.children].forEach((x, k) => { if (Math.abs(k - i) < 2 && !x.src) x.src = x.dataset.src; });
+  const va = (k) => { i = Math.max(0, Math.min(c.pages.length - 1, k)); charge(); titre(); bande.scrollTo({ left: i * bande.clientWidth, behavior: calme ? "auto" : "smooth" }); };
+  $$(".ouvrir").forEach((b) => b.addEventListener("click", () => {
+    c = chartes[b.dataset.livre]; i = 0; $("#livreNom").textContent = c.nom; $("#livreType").textContent = c.type;
+    bande.innerHTML = c.pages.map((t, k) => `<img data-src="img/branding/${e(c.dossier)}-${k + 1}.webp" alt="${e(c.nom)}, ${e(t)}">`).join("");
+    livre.showModal(); bande.scrollLeft = 0; charge(); titre(); bande.focus();
+  }));
+  $("#livreAvant").addEventListener("click", () => va(i - 1)); $("#livreApres").addEventListener("click", () => va(i + 1));
+  $("#livreFermer").addEventListener("click", () => livre.close());
+  livre.addEventListener("click", (v) => v.target === livre && livre.close());
+  livre.addEventListener("keydown", (v) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[v.key]; if (d) { v.preventDefault(); va(i + d); } });
+  let pause; bande.addEventListener("scroll", () => { clearTimeout(pause); pause = setTimeout(() => { const k = Math.round(bande.scrollLeft / bande.clientWidth); if (k !== i) { i = k; charge(); titre(); } }, 90); }, { passive: true });
+}
 
 // Métier qui se transforme
 {

@@ -31,7 +31,7 @@ function code() {
 }
 const film = Object.assign(document.createElement("video"), { src: "media/cortex-final.mp4", muted: true, loop: true, playsInline: true, preload: "metadata" });
 const filmT = new THREE.VideoTexture(film); filmT.colorSpace = THREE.SRGBColorSpace;
-const vues = [image("img/cortex-1.jpg"), image("img/nexraiz-slogan.jpg"), code(), filmT];
+const vues = [image("img/cortex-vue.jpg"), image("img/nexraiz-slogan.jpg"), code(), filmT];
 
 const P = await personnage(), B = bureau();
 const decor = new THREE.Group(); decor.add(B.groupe, P.chaise); scene.add(P.groupe, P.corps, decor);
@@ -60,7 +60,7 @@ let actif = 0, s = scrollY, id = 0, avant = 0, cligne = 2;
 function tour(ms) {
   id = 0; const t = ms / 1000, dt = Math.min(0.05, t - avant || 0.016); avant = t;
   s = calme ? scrollY : lerp(s, scrollY, 1 - Math.exp(-dt * 9));
-  const a = smoothstep(s, haut.apropos - H * 0.95, haut.apropos - H * 0.05), b = smoothstep(s, haut.metiers - H * 0.85, haut.metiers + H * 0.1);
+  const a = smoothstep(s, haut.apropos - H * 0.95, haut.apropos - H * 0.05), b = smoothstep(s, haut.metiers - H * 0.85, haut.metiers - H * 0.1);
   const fin = smoothstep(s, haut.projets - H * 0.95, haut.projets - H * 0.35);
   const p = etapes[0].map((v, i) => lerp(lerp(v, etapes[1][i], a), etapes[2][i], b));
   cam.position.set(Math.sin(p[0]) * p[1], p[2], p[4] + Math.cos(p[0]) * p[1]); cam.lookAt(0, p[3], p[4]);

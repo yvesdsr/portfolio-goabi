@@ -6,6 +6,15 @@
 <title>Yves Désiré Goabi, portfolio</title>
 <meta name="claude:search" content="Portfolio web 3D de Yves Désiré Goabi, UI/UX designer et designer de marque à Abidjan. On fait défiler la page : un personnage 3D suit la souris, s'installe à son bureau, puis viennent les projets, le parcours, les outils en boules 3D et le contact. Fond noir, lumière violette et orange. Site personnel, CV interactif.">
 <meta name="description" content="UI/UX designer et designer de marque à Abidjan. Interfaces, identités visuelles, sites web et motion design.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://portfolio-goabi.vercel.app/">
+<meta property="og:title" content="Yves Désiré Goabi, UI/UX designer et designer de marque">
+<meta property="og:description" content="Interfaces, identités visuelles, sites web et motion design, depuis Abidjan.">
+<meta property="og:image" content="https://portfolio-goabi.vercel.app/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0812">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6a2b'/%3E%3Cpath d='M22 12a7 7 0 1 0 1 5h-6' fill='none' stroke='%230c0812' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,15 +35,29 @@
 <main>
 <section id="accueil">
   <h1><span>Yves Désiré Goabi,</span> <span id="role">UI/UX designer</span></h1>
-  <div class="intro"><p>Je conçois des interfaces claires et des marques qu’on reconnaît, depuis Abidjan.</p><a class="bouton plein" href="#projets">Voir mes projets</a></div>
+  <div class="intro"><p>Je conçois des interfaces claires et des marques qu’on reconnaît, depuis Abidjan.</p><a class="bouton plein" href="#projets">Voir mes projets</a> <a class="bouton cv" download hidden>Télécharger mon CV</a></div>
 </section>
 
 <section id="apropos">
   <div>
     <h2>Je pars du terrain, je finis dans les détails</h2>
-    <p>Pour Orange Côte d’Ivoire, j’ai écouté la direction fibre avant de dessiner un écran. Pour NexRaiz, j’ai construit la marque dès le premier jour, puis je l’ai fait vivre.</p>
-    <p>Ma licence en informatique m’aide à dessiner ce qui peut vraiment être développé.</p>
-    <dl><div><dt>2e place nationale</dt><dd>Orange Summer Challenge 2026, avec l’équipe Cortex</dd></div><div><dt>4 chartes</dt><dd>graphiques complètes, de 31 à 39 pages</dd></div></dl>
+    <div class="bloc">
+      <h3>Cortex, pour <b class="orange">Orange</b> Côte d’Ivoire</h3>
+      <p>Le défi : prévenir le client en temps réel lors d’une coupure, réunir les signalements au même endroit et garder la preuve de chaque intervention. Avec mon équipe, nous avons imaginé Cortex, une solution qui relie le client, le technicien et <b class="orange">Orange</b>.</p>
+      <ul>
+        <li><b>Un boîtier intelligent</b> qui repère l’origine de la panne et bascule seul sur la 4G.</li>
+        <li><b>Une application client</b> pour signaler un problème et suivre sa résolution.</li>
+        <li><b>Une application technicien</b> pour gérer les interventions et en garder la preuve.</li>
+        <li><b>Un dashboard <b class="orange">Orange</b></b> pour superviser les demandes, les missions et les justificatifs.</li>
+      </ul>
+      <p><b>Ma part dans l’équipe :</b> le design du boîtier, toute l’identité visuelle (logo, charte de 32 pages, supports), les écrans des deux applications et du dashboard, le pitch deck et le film de la finale. J’ai aussi travaillé sur le business plan et la communication.</p>
+      <p class="secret">Pour des raisons de confidentialité, je ne peux pas montrer les applications client et technicien. Parmi les trois interfaces, seul le dashboard <b class="orange">Orange</b> est visible ici.</p>
+    </div>
+    <div class="bloc">
+      <h3><b class="nexraiz">NexRaiz</b>, une marque partie de zéro</h3>
+      <p><b class="nexraiz">NexRaiz</b> est une entreprise d’Abidjan spécialisée dans le capital humain : conformité RH, formation, coaching. Arrivé dès son installation, j’ai créé le logo, la charte de 34 pages et tous les supports administratifs et commerciaux. Devenu chargé de communication, j’ai ensuite défini sa stratégie, produit ses contenus, animé ses réseaux sociaux et encadré deux stagiaires.</p>
+    </div>
+    <dl><div><dt>2e place nationale</dt><dd><b class="orange">Orange</b> Summer Challenge 2026, avec l’équipe Cortex</dd></div><div><dt>4 chartes</dt><dd>graphiques complètes, de 27 à 39 pages</dd></div></dl>
   </div>
 </section>
 
@@ -50,8 +73,16 @@
   <div id="uiux"></div>
   <div class="tete" id="design"><h2>Design de marque</h2><a class="bouton" id="toutDesign" href="https://canva.link/ku6wauh9weqghly">Tout mon travail de design</a></div>
   <div id="marque"></div>
+  <h3 class="sous">Chartes et branding</h3>
+  <div id="chartes"></div>
+  <h3 class="sous">Affiches</h3>
   <div id="affiches"></div>
   <dialog id="grand" aria-label="Image en grand"><img alt=""><button class="bouton plein" type="button">Fermer</button></dialog>
+  <dialog id="livre" aria-labelledby="livreNom">
+    <div class="haut"><p><b id="livreNom"></b> <span id="livreType"></span></p><button class="bouton" type="button" id="livreFermer">Fermer</button></div>
+    <div id="livrePages" tabindex="0" aria-label="Pages du projet"></div>
+    <div class="barre"><button class="bouton" type="button" id="livreAvant">Précédent</button><p id="livreTitre" aria-live="polite"></p><button class="bouton plein" type="button" id="livreApres">Suivant</button></div>
+  </dialog>
   <div class="duo">
     <div><h2>Développement web</h2><div id="dev"></div></div>
     <div><h2>Motion design</h2><div id="motion"></div></div>
@@ -82,7 +113,7 @@
       <p>Je suis disponible en télétravail, en freelance, en CDD ou en CDI.</p>
       <a class="mail" href="mailto:snowdenyves@gmail.com">snowdenyves@gmail.com</a>
       <a class="mail tel" href="tel:+2250713621898">+225 07 13 62 18 98</a>
-      <div class="liens"><button id="copier" class="bouton plein" type="button">Copier l’adresse</button><a class="bouton" href="https://canva.link/ku6wauh9weqghly">Portfolio complet</a><a class="bouton" href="https://www.behance.net/yvesdesiregoabi">Behance</a><a class="bouton" href="https://www.tiktok.com/@redstudio.graphic">TikTok</a></div>
+      <div class="liens"><button id="copier" class="bouton plein" type="button">Copier l’adresse</button><a class="bouton cv" download hidden>Télécharger mon CV</a><a class="bouton" href="https://canva.link/ku6wauh9weqghly">Portfolio complet</a><a class="bouton" href="https://www.behance.net/yvesdesiregoabi">Behance</a><a class="bouton" href="https://www.tiktok.com/@redstudio.graphic">TikTok</a></div>
     </div>
   </div>
   <footer><span>Yves Désiré Goabi, Abidjan, Côte d’Ivoire</span><a href="#accueil">Revenir en haut</a></footer>

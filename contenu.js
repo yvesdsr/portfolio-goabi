@@ -6,11 +6,16 @@
 
 const canva = "https://www.canva.com/design/DAHfBQANzn4/WbnPjapmaNNs0qLsbsn5nA/view#";
 
+// Ton CV. Pour le changer, remplace le fichier media/CV-Yves-Desire-Goabi.pdf en gardant ce nom.
+// Si cette ligne est vide (""), le bouton « Télécharger mon CV » reste caché.
+export const cv = "media/CV-Yves-Desire-Goabi.pdf";
+
 // Mots qui défilent à l'accueil, par ordre de priorité
 export const metiers = ["UI/UX designer", "Designer de marque", "Développeur web", "Motion designer"];
 
 // 1. UI/UX : chaque projet s'affiche dans un appareil.
 //    ecran : "telephone" ou "ordinateur". images : les captures, dans l'ordre du parcours.
+//    ecrans : (facultatif) le nom de chaque capture, pour afficher des onglets.
 //    figma : le lien de partage du prototype. depart : l'écran sur lequel il s'ouvre.
 const fichier = "https://www.figma.com/proto/Z6oNX9VvIQaeij2dn5D0EV/ORANGE-FIBRE-OPTIQUE?node-id=";
 export const uiux = [
@@ -38,7 +43,9 @@ export const uiux = [
     reponse: "Un tableau de bord centralisant les demandes clients, l’avancement des missions et les justificatifs d’exécution.",
     ux: "Rendre les priorités visibles, clarifier les statuts et rapprocher les informations du terrain, pour fiabiliser la validation avant facturation.",
     role: "Conception UI/UX et prototypage Figma, au sein de l’équipe projet",
-    ecran: "ordinateur", images: ["img/cortex-1.jpg"],
+    note: "Pour des raisons de confidentialité, seul le dashboard Orange est montré ici.",
+    ecran: "ordinateur", images: ["img/cortex-vue.jpg", "img/cortex-stocks.jpg", "img/cortex-previsions.jpg", "img/cortex-1.jpg"],
+    ecrans: ["Vue d’ensemble", "Stocks", "Prévisions", "Connexion"],
     figma: fichier + "52-149", depart: "1424-207", fond: "#ff7900", encre: "#1a0b00", accent: "#1a0b00",
   },
 ];
@@ -49,7 +56,7 @@ export const canvaDesign = "https://canva.link/ku6wauh9weqghly";
 // 2. Design : une étude de marque, puis des affiches
 export const marque = {
   nom: "NexRaiz", titre: "Une marque créée dès le premier jour",
-  texte: "Entreprise d’Abidjan spécialisée dans le capital humain. J’ai dessiné le logo, écrit la charte de 35 pages et décliné l’identité sur les documents institutionnels, commerciaux et administratifs, avant de piloter la communication.",
+  texte: "Entreprise d’Abidjan spécialisée dans le capital humain. J’ai dessiné le logo, écrit la charte de 34 pages et décliné l’identité sur les documents institutionnels, commerciaux et administratifs, avant de piloter la communication.",
   images: [
     { src: "img/nexraiz-slogan.jpg", alt: "Visuel de marque : Raiz People, Raiz Teams" },
     { src: "img/nexraiz-logo.jpg", alt: "Logo NexRaiz" },
@@ -58,6 +65,17 @@ export const marque = {
     { src: "img/nexraiz-bureau.jpg", alt: "Logo NexRaiz en situation dans un bureau" },
   ],
 };
+// Chartes graphiques et brandings. Chaque projet s'ouvre dans une visionneuse.
+//    pages : les titres des images, dans l'ordre. Les fichiers s'appellent img/branding/<dossier>-1.webp, -2.webp, etc.
+export const chartes = [
+  { nom: "NexRaiz", type: "Charte graphique", dossier: "nexraiz", principal: true, pages: ["Couverture", "Logo, version principale", "Zone de protection", "Typographie", "Couleur principale", "Couleur secondaire", "Gobelet et tasse", "Polo et casquette"] },
+  { nom: "Cortex", type: "Identité visuelle, Orange Summer Challenge 2026", dossier: "cortex", pages: ["Logo sur orange", "Logo principal", "Symbole", "T-shirt de l’équipe", "Couleurs et typographies"] },
+  { nom: "DigiKids", type: "Branding et charte graphique pour un client", dossier: "digikids", pages: ["Logo", "Structure du logo", "Éléments graphiques", "Palette de couleurs", "T-shirts", "Papeterie et autocollants", "Casquette et gourde", "Sac en toile"] },
+  { nom: "AEJF", type: "Charte d’une ONG fictive, projet de fin de formation", dossier: "aejf", pages: ["Couverture", "Construction du logo", "Zone de protection", "Déclinaisons du logo", "Typographie", "Palette de couleurs", "Tasse", "Camion"] },
+  { nom: "O’dabali", type: "Marque fictive, restaurant", dossier: "odabali", pages: ["Logo", "Déclinaisons du logo", "Motif de marque", "Boîte à repas", "Nappe", "Emballages", "Tasses", "Véhicule"] },
+  { nom: "Akwaba", type: "Marque fictive, bière et packaging", dossier: "akwaba", pages: ["Logo", "Capsules", "Pack et story", "Vêtements", "Canette et verre", "Affichage et casquette", "Canettes en situation", "Casiers"] },
+  { nom: "Arivo", type: "Marque fictive, location de voitures", dossier: "arivo", pages: ["Logo", "Versions du logo", "Porte-clés", "Application mobile", "Palette de couleurs", "Affiche urbaine", "Sac en toile", "Grand format"] },
+];
 export const affiches = [
   { nom: "Splash Friday", type: "Affiche de soirée", image: "img/affiche-splash.jpg" },
   { nom: "Match Day", type: "Affiche de sport, projet personnel", image: "img/affiche-match.jpg" },
@@ -78,8 +96,8 @@ export const motion = [
 ];
 
 export const parcours = [
-  { date: "Juil. à nov. 2026", poste: "Stagiaire UI/UX et identité visuelle", lieu: "Orange Côte d’Ivoire", texte: "Trois interfaces pour le suivi de la fibre, la charte Cortex de 32 pages, le pitch deck et le film de la finale." },
-  { date: "Févr. à nov. 2026", poste: "Infographiste, puis chargé de communication", lieu: "NexRaiz, Abidjan", texte: "La marque créée de zéro, la stratégie de communication, puis l’encadrement de deux stagiaires." },
+  { date: "Juil. à nov. 2026", poste: "Stagiaire UI/UX et identité visuelle", lieu: "Orange Côte d’Ivoire", texte: "Le boîtier Cortex, les écrans des trois interfaces, la charte Cortex de 32 pages, le pitch deck et le film de la finale." },
+  { date: "Févr. à juil. 2026", poste: "Infographiste, puis chargé de communication", lieu: "NexRaiz, Abidjan", texte: "La marque créée de zéro, la stratégie de communication, puis l’encadrement de deux stagiaires." },
   { date: "Sept. 2025 à févr. 2026", poste: "IA Product Creator, mention Très bien", lieu: "Simplon Côte d’Ivoire", texte: "Branding, storytelling, vidéo et rédaction avec l’IA." },
   { date: "Janv. à sept. 2025", poste: "Chargé de communication digitale", lieu: "GCAC COOP-CA", texte: "L’identité digitale et le site internet de la coopérative, et le suivi de plus de 600 producteurs sur le terrain." },
   { date: "2019 à 2022", poste: "Licence en informatique", lieu: "Université Nangui-Abrogoua", texte: "Développement web, algorithmique et systèmes : la base technique de mon travail de designer." },
