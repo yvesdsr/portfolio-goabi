@@ -20,6 +20,17 @@ export const metiers = ["UI/UX designer", "Designer de marque", "Développeur we
 const fichier = "https://www.figma.com/proto/Z6oNX9VvIQaeij2dn5D0EV/ORANGE-FIBRE-OPTIQUE?node-id=";
 export const uiux = [
   {
+    nom: "Vivrio", type: "Projet personnel, application mobile", titre: "Le marché frais, livré jusqu’à ton repère.",
+    defi: "Au marché, on achète au tas et on se retrouve grâce à un repère. Une application de courses classique, elle, demande un poids exact et une adresse précise.",
+    reponse: "Une application de fruits et légumes pour Abidjan qui garde ces habitudes : on choisit son petit tas, son tas ou son grand tas, puis on se fait livrer « face à la pharmacie ».",
+    ux: "Le poids affiché sous chaque tas, un repère à la place de l’adresse et des écrans prévus quand ça bloque : paiement refusé, panier vide, pas de réseau.",
+    role: "Conception UI/UX, logo et prototype animé de 31 écrans sur Figma",
+    ecran: "telephone", images: ["img/vivrio-1.jpg", "img/vivrio-2.jpg", "img/vivrio-3.jpg"],
+    figma: fichier + "1759-2", depart: "1759-2", fond: "#b7d832", encre: "#14210a", accent: "#1f4d0e", surAccent: "#ffffff",
+    // Photos sous licence CC BY 2.0 : ces crédits doivent rester visibles
+    credits: [["olle svensson", "https://www.flickr.com/photos/ollesvensson/3114503026"], ["Nicholas Blumhardt", "https://www.flickr.com/photos/nblumhardt/6257266395"], ["netstrolling", "https://www.flickr.com/photos/netstrolling/16675193039", "https://www.flickr.com/photos/netstrolling/16241362833"], ["Darya Pino", "https://www.flickr.com/photos/summertomato/4836356585"], ["Vernon Chan", "https://www.flickr.com/photos/vernieman/5914419096"], ["Kurtis Garbutt", "https://www.flickr.com/photos/kjgarbutt/5066816705"], ["Milestoned", "https://www.flickr.com/photos/baccharus/4473792549"], ["Michelle Tribe", "https://www.flickr.com/photos/greencolander/2573073173"], ["Wicker Paradise", "https://www.flickr.com/photos/wicker-furniture/11475851684"], ["paz.ca", "https://www.flickr.com/photos/pazca/5757843225/"], ["Jon Åslund", "https://www.flickr.com/photos/jooon/4130972679"], ["NatalieMaynor", "https://www.flickr.com/photos/nataliemaynor/7402533370", "https://www.flickr.com/photos/nataliemaynor/7163983339"], ["McKay Savage", "https://www.flickr.com/photos/mckaysavage/3986240771"], ["Takanori Ishikawa", "https://www.flickr.com/photos/ishikawa_takanori/3279586833"], ["Fernando Guillen", "https://www.flickr.com/photos/d2clon/74717634"], ["Senado Federal", "https://www.flickr.com/photos/agenciasenado/15714731157"], ["C.E.I.P. Sambori", "https://www.flickr.com/photos/45579842@N07/4187619942"], ["TNS Sofres", "https://www.flickr.com/photos/124561666@N02/14211276648"], ["Miran Rijavec", "https://www.flickr.com/photos/miran/5620452522"], ["Mauro Parra-Miranda", "https://www.flickr.com/photos/mauropm/11879524916"], ["Dave Shafer", "https://www.flickr.com/photos/opera-nut/2991960746"], ["Ravi Sarma", "https://www.flickr.com/photos/ravisarma/15359082491"], ["Simon Gianoutsos", "https://www.flickr.com/photos/gianouts/5330763573"]],
+  },
+  {
     nom: "Cinérama", type: "Projet personnel, application mobile", titre: "Du choix du film au billet, simplement.",
     defi: "Permettre de choisir sa séance et ses places sans confusion sur les horaires, les disponibilités ou le prix.",
     reponse: "Un parcours mobile guidé qui réunit la sélection du film, le choix des sièges et l’accès au billet numérique.",

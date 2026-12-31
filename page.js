@@ -10,9 +10,9 @@ const embed = (p) => {
 // Orange en orange, NexRaiz en bleu, dans le parcours
 const marques = (t) => e(t).replace(/Orange/g, '<b class="orange">Orange</b>').replace(/NexRaiz/g, '<b class="nexraiz">NexRaiz</b>');
 $("#uiux").innerHTML = uiux.map((p, n) => `
-<article class="carte" style="background:${e(p.fond)};color:${e(p.encre)};--a:${e(p.accent)}">
+<article class="carte" style="background:${e(p.fond)};color:${e(p.encre)};--a:${e(p.accent)}${p.surAccent ? `;--fa:${e(p.surAccent)}` : ""}">
   <div class="texte"><small>${e(p.type)}</small><h3>${e(p.nom)}</h3><strong>${e(p.titre)}</strong>
-    <dl><dt>Le défi</dt><dd>${e(p.defi)}</dd><dt>Ma réponse</dt><dd>${e(p.reponse)}</dd><dt>L’apport UX</dt><dd>${e(p.ux)}</dd><dt>Mon rôle</dt><dd>${e(p.role)}</dd></dl>${p.note ? `<p class="note">${e(p.note)}</p>` : ""}
+    <dl><dt>Le défi</dt><dd>${e(p.defi)}</dd><dt>Ma réponse</dt><dd>${e(p.reponse)}</dd><dt>L’apport UX</dt><dd>${e(p.ux)}</dd><dt>Mon rôle</dt><dd>${e(p.role)}</dd></dl>${p.note ? `<p class="note">${e(p.note)}</p>` : ""}${p.credits ? `<details class="credits"><summary>Crédits photos</summary><p>Photos Flickr, recadrées et détourées, sous licence <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> : ${p.credits.map(([a, ...u]) => u.map((x, i) => `<a href="${e(x)}">${e(a)}${u.length > 1 ? ` (${i + 1})` : ""}</a>`).join(", ")).join(", ")}.</p></details>` : ""}
     <div class="liens"><button class="bouton lancer" type="button" data-n="${n}">Essayer ${p.ecran === "telephone" ? "sur le téléphone" : "à l’écran"}</button><a class="bouton" href="${e(p.figma)}">Ouvrir dans Figma</a></div>
   </div>
   <div class="appareils ${e(p.ecran)}" data-n="${n}">${p.images.map((s, i) => `<button type="button" class="appareil" data-p="${i}" aria-label="${e(p.nom)}, écran ${i + 1} sur ${p.images.length}"><span class="verre"><img src="${e(s)}" alt="" loading="lazy"></span></button>`).join("")}${p.ecrans ? `<div class="onglets">${p.ecrans.map((s, i) => `<button type="button" data-i="${i}">${e(s)}</button>`).join("")}</div>` : ""}</div>

@@ -36,7 +36,7 @@ h1 span{display:block}#role{color:var(--lilas);overflow:hidden;white-space:nowra
 .orange{color:#ff7900;font-weight:800}.nexraiz{color:#35b4f2;font-weight:800}
 .bloc{display:grid;gap:14px}.bloc h3{font-size:clamp(22px,2vw,28px);font-stretch:112%;line-height:1.2}
 #apropos .bloc p,.bloc li{font-size:17px;max-width:60ch}.bloc ul{display:grid;gap:8px}.bloc li{padding-left:22px;position:relative}.bloc li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:3px;background:var(--orange)}
-#apropos .bloc .secret{border:1.5px solid #ff790080;border-radius:14px;padding:12px 16px;font-weight:600}.carte .note{font-weight:600;font-size:15px;max-width:52ch;margin-top:6px}
+#apropos .bloc .secret{border:1.5px solid #ff790080;border-radius:14px;padding:12px 16px;font-weight:600}.credits{margin-top:10px;font-size:14px;max-width:52ch}.credits summary{cursor:pointer;font-weight:600;padding:6px 0}.credits a{color:inherit}.credits p{margin:4px 0 0;line-height:1.6;overflow-wrap:anywhere}.carte .note{font-weight:600;font-size:15px;max-width:52ch;margin-top:6px}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px;border-top:1px solid #ffffff2e;padding-top:22px}
 dt{font-weight:750;font-stretch:112%;font-size:24px;line-height:1.15;color:var(--lilas)}dd{font-size:16px;color:var(--gris);margin-top:6px}
 
